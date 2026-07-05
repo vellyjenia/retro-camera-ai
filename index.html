@@ -1,0 +1,633 @@
+<!doctype html><html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Автономна AI-система B2B-продажів · Ретро-камери</title>
+<style>
+  :root{
+    --ink:#211b16; --ink-2:#2c241d;
+    --paper:#f6f1e8; --paper-2:#efe7d8;
+    --amber:#e0952b; --amber-soft:#f0c070;
+    --teal:#2f9e8f; --rust:#c1502e;
+    --text-dark:#ece2d2; --text-dark-mute:#a1937f;
+    --text-light:#2b241d; --text-light-mute:#7d7263;
+    --chrome:#d9d2c6;
+    --font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;
+    --font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+    --maxw:1040px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text-light);font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;line-height:1.55;font-size:17px}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;
+    text-wrap:balance;margin:0}
+  p{margin:0}
+  .eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;font-weight:600}
+
+  /* film strip */
+  .filmstrip{height:26px;background:var(--ink);
+    background-image:repeating-linear-gradient(90deg,transparent 0 22px,
+      rgba(240,230,210,.0) 22px, rgba(240,230,210,.0) 22px),
+      repeating-linear-gradient(90deg,#0f0b08 0 6px, #0f0b08 6px);
+    position:relative;display:flex;align-items:center;justify-content:space-between;
+    padding:0 14px;overflow:hidden}
+  .filmstrip::before,.filmstrip::after{content:"";position:absolute;left:0;right:0;height:7px;
+    background-image:repeating-linear-gradient(90deg,var(--paper) 0 9px,transparent 9px 26px);
+    opacity:.55}
+  .filmstrip::before{top:5px}.filmstrip::after{bottom:5px}
+
+  .slide{padding:96px 32px}
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .slide--ink{background:var(--ink);color:var(--text-dark)}
+  .slide--ink h1,.slide--ink h2,.slide--ink h3{color:#fff}
+  .slide--paper{background:var(--paper);color:var(--text-light)}
+  .slide--paper2{background:var(--paper-2);color:var(--text-light)}
+  .slide--ink .eyebrow{color:var(--amber)}
+  .slide--paper .eyebrow,.slide--paper2 .eyebrow{color:var(--rust)}
+
+  .lead{font-size:1.18rem;line-height:1.5;max-width:60ch}
+  .slide--ink .lead{color:var(--text-dark)}
+  .mute-d{color:var(--text-dark-mute)} .mute-l{color:var(--text-light-mute)}
+
+  /* HERO */
+  .hero{background:radial-gradient(120% 90% at 78% 8%,#3a2f22 0%,var(--ink) 55%);
+    padding:70px 32px 90px;color:var(--text-dark)}
+  .hero h1{color:#fff}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.02}
+  .hero .lead{margin-top:22px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .stat{background:var(--ink-2);border:1px solid #3a2f22;border-radius:12px;
+    padding:14px 18px;min-width:150px}
+  .stat .n{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:#fff;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .l{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--text-dark-mute);margin-top:4px}
+  .aperture{width:100%;max-width:320px;margin-left:auto;display:block}
+  .aperture .blade{transform-origin:160px 160px;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.aperture .blade{animation:none}}
+
+  /* generic pieces */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#fff;border:1px solid #e3d9c6;border-radius:14px;padding:24px}
+  .slide--ink .card{background:var(--ink-2);border-color:#3a2f22}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .tag{display:inline-block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;
+    text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:600}
+  .tag-amber{background:rgba(224,149,43,.16);color:#a6641a;border:1px solid rgba(224,149,43,.4)}
+  .tag-teal{background:rgba(47,158,143,.16);color:#1d6e63;border:1px solid rgba(47,158,143,.4)}
+  .slide--ink .tag-amber{color:var(--amber-soft)}
+  .slide--ink .tag-teal{color:#6fd0c2}
+
+  .section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+  .section-head .kicker{font-family:var(--font-mono);color:var(--text-light-mute)}
+
+  /* agent flow chips */
+  .flow{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .flow .step{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+  .flow .dot{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--amber);
+    color:#2b1c06;font-family:var(--font-mono);font-weight:700;font-size:.72rem;
+    display:grid;place-items:center;margin-top:2px}
+  .card--teal .dot{background:var(--teal);color:#04231f}
+
+  /* architecture */
+  .arch{overflow-x:auto;padding-bottom:8px}
+  .arch-inner{min-width:640px;display:flex;flex-direction:column;gap:0;align-items:center}
+  .node{background:var(--ink-2);border:1px solid #3d3125;border-radius:14px;
+    padding:20px 24px;width:100%;max-width:640px}
+  .node.head{border-color:var(--amber)}
+  .node.head.teal{border-color:var(--teal)}
+  .node .nt{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:#fff}
+  .node ul{margin:12px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  .node li{position:relative;padding-left:20px;font-size:.9rem;color:var(--text-dark)}
+  .node li::before{content:"›";position:absolute;left:2px;color:var(--amber);font-weight:700}
+  .node.teal li::before{color:var(--teal)}
+  .connector{width:2px;height:34px;background:linear-gradient(var(--amber),var(--teal))}
+  .statebar{margin-top:14px;font-family:var(--font-mono);font-size:.78rem;color:var(--amber-soft);
+    background:#17110b;border:1px solid #3d3125;border-radius:8px;padding:10px 14px;
+    display:inline-block;letter-spacing:.04em}
+
+  /* spec table */
+  .spec{width:100%;border-collapse:collapse;font-size:.94rem}
+  .spec th,.spec td{text-align:left;padding:14px 16px;border-bottom:1px solid #e3d9c6;vertical-align:top}
+  .spec thead th{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--text-light-mute);border-bottom:2px solid var(--ink)}
+  .spec td:first-child{font-weight:700}
+  .spec td .val{font-family:var(--font-mono);color:#a6641a;font-weight:600}
+
+  /* charts */
+  .chart-card{background:var(--ink-2);border:1px solid #3a2f22;border-radius:18px;padding:28px}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:.82rem;
+    font-family:var(--font-mono);color:var(--text-dark-mute)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+  .callout{border-left:3px solid var(--amber);padding:6px 0 6px 18px;font-size:1.02rem}
+  .slide--ink .callout{color:var(--text-dark)}
+
+  /* pricing */
+  .price-hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .price-box{background:var(--ink);color:#fff;border-radius:18px;padding:32px;
+    border:1px solid #3a2f22}
+  .price-box .amt{font-family:var(--font-display);font-weight:800;font-size:3.2rem;
+    letter-spacing:-.03em;color:var(--amber)}
+  .price-box .sub{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--text-dark-mute);margin-top:2px}
+  .incl{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .incl li{position:relative;padding-left:26px;font-size:.92rem;color:var(--text-dark)}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+  .pay{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .pay div{flex:1;min-width:140px;background:var(--ink-2);border:1px solid #3a2f22;
+    border-radius:12px;padding:14px 16px}
+  .pay .p{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:#fff}
+  .pay .t{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--text-dark-mute);margin-top:3px}
+
+  /* addon table */
+  .addon{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+  .addon td{padding:12px 14px;border-bottom:1px solid #e3d9c6}
+  .addon td:last-child{text-align:right;font-family:var(--font-mono);font-weight:600;color:#a6641a;
+    white-space:nowrap}
+
+  /* timeline */
+  .timeline{overflow-x:auto}
+  .tl-inner{min-width:680px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .tl-col{background:#fff;border:1px solid #e3d9c6;border-radius:14px;padding:18px;
+    display:flex;flex-direction:column;gap:10px}
+  .tl-week{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--rust);font-weight:700}
+  .tl-bar{height:6px;border-radius:3px;background:var(--amber)}
+  .tl-col:nth-child(2) .tl-bar{background:var(--teal)}
+  .tl-col:nth-child(3) .tl-bar{background:var(--teal)}
+  .tl-col:nth-child(4) .tl-bar{background:var(--amber)}
+  .tl-col:nth-child(5) .tl-bar{background:linear-gradient(90deg,var(--amber),var(--teal))}
+  .tl-col h3{font-size:1rem}
+  .tl-col p{font-size:.85rem;color:var(--text-light-mute)}
+  .tl-note{font-family:var(--font-mono);font-size:.72rem;color:var(--text-light-mute);margin-top:18px}
+
+  /* risk */
+  .risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .risk{background:var(--ink-2);border:1px solid #3a2f22;border-radius:12px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:8px}
+  .risk .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .risk h3{font-size:1rem;color:#fff}
+  .risk p{font-size:.88rem;color:var(--text-dark)}
+  .sev{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .sev.low{background:rgba(47,158,143,.16);color:#6fd0c2}
+  .sev.mid{background:rgba(224,149,43,.16);color:var(--amber-soft)}
+
+  /* client provide */
+  .need{display:flex;gap:14px;background:#fff;border:1px solid #e3d9c6;border-radius:14px;padding:20px}
+  .need .num{font-family:var(--font-display);font-weight:800;font-size:1.8rem;color:var(--amber);
+    line-height:1}
+  .need h3{font-size:1.02rem;margin-bottom:4px}
+  .need p{font-size:.86rem;color:var(--text-light-mute)}
+
+  /* phases */
+  .phase{background:var(--ink-2);border:1px solid #3a2f22;border-radius:16px;padding:26px}
+  .phase .ph{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--amber);font-weight:700}
+  .phase h3{color:#fff;font-size:1.3rem;margin:8px 0 10px}
+  .phase p{font-size:.92rem;color:var(--text-dark)}
+  .phase.p2{border-color:var(--teal)}
+  .phase.p2 .ph{color:#6fd0c2}
+
+  /* CTA */
+  .cta{background:radial-gradient(120% 100% at 20% 0%,#3a2f22,var(--ink) 60%);
+    text-align:center;padding:96px 32px}
+  .cta h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:18px}
+  .cta .lead{margin:0 auto}
+  .cta-steps{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .cta-steps div{background:var(--ink-2);border:1px solid #3a2f22;border-radius:12px;
+    padding:16px 22px;font-family:var(--font-mono);font-size:.8rem;color:var(--text-dark);
+    letter-spacing:.03em}
+  .cta-steps b{color:var(--amber)}
+
+  @media(max-width:760px){
+    .slide{padding:64px 20px}
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .aperture{max-width:220px;margin:0}
+    .grid2,.grid3,.grid4,.price-hero,.risk-grid{grid-template-columns:1fr}
+    .hero{padding:48px 20px 64px}
+  }
+
+  @media print{
+    @page{ size:A4 landscape; margin:9mm; }
+    html,body{background:#fff}
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .filmstrip{display:none}
+    .slide,.hero,.cta{ padding:20px 24px !important; }
+    .hero{ min-height:0; }
+    /* нова сторінка лише перед великими блоками, дрібні течуть суцільно */
+    .cta,#p-arch,#p-cost,#p-price,#p-risk{ break-before:page; }
+    .aperture .blade{animation:none}
+    .card,.chart-card,.risk,.need,.phase,.price-box,.tl-col,.spec,table,.risk-grid > *{break-inside:avoid}
+    .price-hero,.legend{break-inside:avoid}
+    /* компактніші графіки, щоб секція вмістилась на сторінку */
+    #p-cost .chart-card svg{height:240px;width:auto;max-width:100%;margin:0 auto}
+    #p-cost .grid3{grid-template-columns:repeat(3,1fr)!important;break-inside:avoid;margin-top:16px}
+    #p-cost .grid3 .card{padding:14px}
+    #p-cost .grid3 h3{font-size:.95rem}
+    .section-head{margin-bottom:16px;gap:8px}
+    body{font-size:12.5px}
+    h1,.hero h1{font-size:2.15rem !important;line-height:1.05 !important}
+    .section-head h2{font-size:1.6rem !important}
+    .lead{font-size:1rem !important}
+    .hero-stats{margin-top:16px}
+    .chart-card{padding:16px !important}
+    .callout{font-size:.92rem;margin-top:14px !important}
+    .grid2,.grid3,.risk-grid{gap:12px !important}
+    .flow .step{font-size:.85rem}
+    .incl{gap:6px !important}.incl li{font-size:.85rem}
+    .tl-note{margin-top:10px !important}
+    .aperture{max-width:230px}
+  }
+</style>
+
+<div class="filmstrip"><span></span></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--amber)">Автономна система · f/2.8 · 24&nbsp;/&nbsp;7</p>
+      <h1 style="margin-top:16px">Дві AI-системи, що знаходять дилерів і&nbsp;ведуть переписку&nbsp;— замість вас</h1>
+      <p class="lead mute-d">Для виробника ретро-камер у Словаччині. «Розвідник» збирає базу магазинів по світу, «SDR-менеджер» пише кількома мовами, кваліфікує і передає гарячого ліда вашій команді. Усе — на вашому власному сервері, без підписок.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="n">€2800</div><div class="l">Система під ключ</div></div>
+        <div class="stat"><div class="n">~$10–30</div><div class="l">На місяць утримання</div></div>
+        <div class="stat"><div class="n">4–5 тиж.</div><div class="l">До перших листів</div></div>
+      </div>
+    </div>
+    <div>
+      <svg class="aperture" viewBox="0 0 320 320" role="img" aria-label="Діафрагма камери">
+        <circle cx="160" cy="160" r="150" fill="#17110b" stroke="#3a2f22" stroke-width="2"/>
+        <g class="blade">
+          <g fill="none" stroke="#e0952b" stroke-width="2.4" opacity=".92">
+            <polygon points="160,40 245,90 160,160" fill="rgba(224,149,43,.10)"/>
+            <polygon points="245,90 280,190 160,160" fill="rgba(47,158,143,.10)"/>
+            <polygon points="280,190 210,268 160,160" fill="rgba(224,149,43,.10)"/>
+            <polygon points="210,268 110,268 160,160" fill="rgba(47,158,143,.10)"/>
+            <polygon points="110,268 40,190 160,160" fill="rgba(224,149,43,.10)"/>
+            <polygon points="40,190 75,90 160,160" fill="rgba(47,158,143,.10)"/>
+            <polygon points="75,90 160,40 160,160" fill="rgba(224,149,43,.10)"/>
+          </g>
+        </g>
+        <circle cx="160" cy="160" r="46" fill="#0f0b08" stroke="#e0952b" stroke-width="2"/>
+        <circle cx="160" cy="160" r="20" fill="#e0952b" opacity=".2"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- 01 problem -> solution -->
+<section class="slide slide--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">01 — Навіщо це</p>
+      <h2>Ручний пошук дилерів не масштабується. Машина — так.</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag tag-amber">Як зараз</span>
+        <h3 style="margin-top:12px">Людина шукає й пише вручну</h3>
+        <p class="mute-l" style="font-size:.95rem;margin-top:8px">Години на гуглення магазинів, копіювання пошти, однакові листи вручну. Різні мови — вузьке місце. Один менеджер фізично не обійде тисячі магазинів по світу. Дорого, повільно, з вигоранням.</p>
+      </div>
+      <div class="card" style="border-color:var(--teal)">
+        <span class="tag tag-teal">Як буде</span>
+        <h3 style="margin-top:12px">Два агенти працюють 24/7</h3>
+        <p class="mute-l" style="font-size:.95rem;margin-top:8px">Система сама знаходить магазини по цільових країнах, дістає контакти, пише персоналізовано мовою країни, веде листування і приносить команді вже теплого ліда з усією історією. Ви лише закриваєте угоду.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 two agents -->
+<section class="slide slide--paper2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">02 — Дві системи</p>
+      <h2>Розвідник знаходить. SDR-менеджер продає.</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag tag-amber">Агент 1</span>
+        <h3 style="margin-top:12px">«Розвідник» — генерація бази</h3>
+        <div class="flow">
+          <div class="step"><span class="dot">1</span><span>Google&nbsp;Maps + OpenStreetMap → магазини (фото, вінтаж, електроніка, подарунки) по країнах</span></div>
+          <div class="step"><span class="dot">2</span><span>Дістає email зі сторінок Contact&nbsp;/ Impressum — в&nbsp;ЄС їх публікують за законом</span></div>
+          <div class="step"><span class="dot">3</span><span>Верифікує адреси, прибирає дублі</span></div>
+          <div class="step"><span class="dot">4</span><span>Складає базу в Google&nbsp;Sheets зі&nbsp;статусом <b>new</b></span></div>
+        </div>
+      </div>
+      <div class="card card--teal" style="border-color:var(--teal)">
+        <span class="tag tag-teal">Агент 2</span>
+        <h3 style="margin-top:12px">«SDR-менеджер» — продажі</h3>
+        <div class="flow">
+          <div class="step"><span class="dot">1</span><span>Бере магазини <b>new</b> → персоналізований перший лист мовою країни</span></div>
+          <div class="step"><span class="dot">2</span><span>Веде листування: продукт, ціни, MOQ, доставка — з бази знань фабрики</span></div>
+          <div class="step"><span class="dot">3</span><span>Кваліфікує: зацікавлений? обсяг? країна?</span></div>
+          <div class="step"><span class="dot">4</span><span>Гарячого ліда → алерт команді з усією перепискою</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="callout" style="margin-top:32px;color:var(--text-light)">Ядро одразу мультипродуктове: новий продукт чи сегмент — це новий конфіг, а не нова розробка.</p>
+  </div>
+</section>
+
+<!-- 03 architecture -->
+<section id="p-arch" class="slide slide--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">03 — Архітектура</p>
+      <h2>Один конвеєр від карти до гарячого ліда</h2>
+    </div>
+    <div class="arch">
+      <div class="arch-inner">
+        <div class="node head">
+          <div class="nt">Агент 1 · Розвідник</div>
+          <ul>
+            <li>Парсер (Playwright, self-hosted) → назва, сайт, телефон, адреса</li>
+            <li>Краулер email: сторінки Contact / Impressum + mailto</li>
+            <li>Верифікація (MX / SMTP-check) → дедуп → Google Sheets</li>
+          </ul>
+        </div>
+        <div class="connector"></div>
+        <div class="node head teal">
+          <div class="nt" style="color:#6fd0c2">Агент 2 · SDR-менеджер</div>
+          <ul class="teal-list" style="--x:1">
+            <li>Персоналізований перший лист (LLM під профіль магазину)</li>
+            <li>Відправка через Zoho/Workspace SMTP + тротлінг + ramp-up</li>
+            <li>IMAP-моніторинг → веде листування з бази знань фабрики</li>
+            <li>Кваліфікація → hot-лід → алерт команді (Telegram / email)</li>
+          </ul>
+          <div class="statebar">new → contacted → replied → hot → handed_off</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><h3 style="font-size:1.02rem;color:#fff">Конфіг кампанії</h3><p class="mute-d" style="font-size:.9rem;margin-top:6px">Продукт + країни + шаблони + критерії. Кампанії працюють паралельно, двигун один.</p></div>
+      <div class="card"><h3 style="font-size:1.02rem;color:#fff">Власність — ваша</h3><p class="mute-d" style="font-size:.9rem;margin-top:6px">Сервер, домен, дані й налаштована система — на акаунтах фабрики.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 stack spec -->
+<section class="slide slide--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">04 — Стек · специфікація</p>
+      <h2>Усе на одному вашому сервері, без SaaS-підписок</h2>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="spec">
+        <thead><tr><th>Компонент</th><th>Рішення</th><th>Чому саме так</th></tr></thead>
+        <tbody>
+          <tr><td>Хостинг</td><td><span class="val">VPS Hetzner CX32</span> · ~€8/міс</td><td>власність, ЄС-дані, фіксована ціна, повний контроль</td></tr>
+          <tr><td>Панель</td><td><span class="val">Coolify</span> (self-hosted PaaS)</td><td>git-деплой, логи, env, БД в клік — на власному сервері</td></tr>
+          <tr><td>Контейнери</td><td><span class="val">Docker Compose</span></td><td>переносимий шаблон, клонується під новий деплой</td></tr>
+          <tr><td>База</td><td><span class="val">MongoDB</span></td><td>стан лідів, листування, конфіги</td></tr>
+          <tr><td>Пошта</td><td><span class="val">Zoho Mail</span> · безкоштовно</td><td>скриньки для розсилки на своєму домені без підписки</td></tr>
+          <tr><td>Мозок агентів</td><td><span class="val">LLM API</span> · оплата за факт</td><td>не підписка, ~$5–20/міс на цих обсягах</td></tr>
+          <tr><td>Парсинг</td><td><span class="val">Playwright</span> + проксі</td><td>автономність, без сторонніх сервісів</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 funnel chart -->
+<section class="slide slide--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">05 — Математика воронки</p>
+      <h2>Чесні цифри холодного B2B</h2>
+      <p class="lead mute-d">Ми не обіцяємо 20% відповідей. Плануємо на реальні 1–5% — і на цій математиці все одно ростуть перші дилери.</p>
+    </div>
+    <div class="chart-card">
+      <svg viewBox="0 0 820 340" role="img" aria-label="Воронка: 1000 магазинів до перших дилерів">
+        <!-- stage 1 -->
+        <rect x="60" y="40" width="700" height="52" rx="8" fill="#e0952b"/>
+        <text x="76" y="72" font-family="Helvetica,Arial" font-weight="800" font-size="22" fill="#2b1c06">1000 магазинів у базі</text>
+        <text x="744" y="72" text-anchor="end" font-family="ui-monospace,Menlo" font-size="15" fill="#6b430e">100%</text>
+        <!-- stage 2 -->
+        <rect x="180" y="112" width="460" height="52" rx="8" fill="#efb45f"/>
+        <text x="196" y="144" font-family="Helvetica,Arial" font-weight="800" font-size="20" fill="#2b1c06">30–80 відповідей</text>
+        <text x="624" y="144" text-anchor="end" font-family="ui-monospace,Menlo" font-size="15" fill="#6b430e">reply 3–5%</text>
+        <!-- stage 3 -->
+        <rect x="270" y="184" width="280" height="52" rx="8" fill="#5cbdb0"/>
+        <text x="286" y="216" font-family="Helvetica,Arial" font-weight="800" font-size="20" fill="#04231f">10–30 діалогів</text>
+        <!-- stage 4 -->
+        <rect x="330" y="256" width="160" height="52" rx="8" fill="#2f9e8f"/>
+        <text x="410" y="288" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="18" fill="#fff">Перші дилери</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#e0952b"></i>База магазинів</span>
+        <span><i style="background:#efb45f"></i>Відповіли на лист</span>
+        <span><i style="background:#5cbdb0"></i>Живий діалог</span>
+        <span><i style="background:#2f9e8f"></i>Гарячий → угода</span>
+      </div>
+    </div>
+    <p class="callout" style="margin-top:26px">Більше баз і кампаній → пропорційно більше дилерів. Двигун один, обсяг масштабується конфігом.</p>
+  </div>
+</section>
+
+<!-- 06 cost comparison -->
+<section id="p-cost" class="slide slide--paper2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">06 — Вартість · порівняння</p>
+      <h2>Вартість першого року: система проти альтернатив</h2>
+      <p class="kicker">У перерахунку на € для порівняння · далі система коштує лише&nbsp;~€330/рік</p>
+    </div>
+    <div class="chart-card" style="background:#fff;border-color:#e3d9c6">
+      <svg viewBox="0 0 820 360" role="img" aria-label="Порівняння вартості першого року">
+        <!-- baseline -->
+        <line x1="60" y1="300" x2="790" y2="300" stroke="#e3d9c6" stroke-width="2"/>
+        <!-- gridlines -->
+        <g font-family="ui-monospace,Menlo" font-size="12" fill="#a99e8c">
+          <line x1="60" y1="230" x2="790" y2="230" stroke="#efe7d8"/><text x="46" y="234" text-anchor="end">€20k</text>
+          <line x1="60" y1="160" x2="790" y2="160" stroke="#efe7d8"/><text x="46" y="164" text-anchor="end">€40k</text>
+          <line x1="60" y1="90"  x2="790" y2="90"  stroke="#efe7d8"/><text x="46" y="94"  text-anchor="end">€60k</text>
+        </g>
+        <!-- bar: agency ~€42k -->
+        <rect x="120" y="153" width="150" height="147" rx="6" fill="#c1502e"/>
+        <text x="195" y="140" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="20" fill="#c1502e">≈ €42k</text>
+        <text x="195" y="322" text-anchor="middle" font-family="Helvetica,Arial" font-size="14" fill="#7d7263">Lead-gen агенція</text>
+        <text x="195" y="340" text-anchor="middle" font-family="ui-monospace,Menlo" font-size="11" fill="#a99e8c">ретейнер /рік</text>
+        <!-- bar: SDR ~€26k -->
+        <rect x="335" y="209" width="150" height="91" rx="6" fill="#e0952b"/>
+        <text x="410" y="196" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="20" fill="#a6641a">≈ €26k</text>
+        <text x="410" y="322" text-anchor="middle" font-family="Helvetica,Arial" font-size="14" fill="#7d7263">SDR у штаті</text>
+        <text x="410" y="340" text-anchor="middle" font-family="ui-monospace,Menlo" font-size="11" fill="#a99e8c">зарплата+податки</text>
+        <!-- bar: our system ~€3.1k -->
+        <rect x="550" y="289" width="150" height="11" rx="4" fill="#2f9e8f"/>
+        <text x="625" y="278" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="20" fill="#1d6e63">≈ €3.1k</text>
+        <text x="625" y="322" text-anchor="middle" font-family="Helvetica,Arial" font-size="14" fill="#7d7263">Наша система</text>
+        <text x="625" y="340" text-anchor="middle" font-family="ui-monospace,Menlo" font-size="11" fill="#1d6e63">перший рік · далі €330</text>
+      </svg>
+    </div>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><h3 style="font-size:1.05rem">Менше 2 місяців</h3><p class="mute-l" style="font-size:.9rem;margin-top:6px">зарплати одного SDR — але 24/7, кількома мовами, назавжди актив фабрики.</p></div>
+      <div class="card"><h3 style="font-size:1.05rem">База лідів — ваша</h3><p class="mute-l" style="font-size:.9rem;margin-top:6px">на відміну від агенції, де при розриві контракту база лишається в них.</p></div>
+      <div class="card"><h3 style="font-size:1.05rem">Окупність</h3><p class="mute-l" style="font-size:.9rem;margin-top:6px">1–2 нових дилери з повторними замовленнями відбивають проєкт.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 whats included + payment -->
+<section id="p-price" class="slide slide--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">07 — Пропозиція</p>
+      <h2>Автономна AI-система під ключ</h2>
+    </div>
+    <div class="price-hero">
+      <div class="price-box">
+        <div class="amt">€2800</div>
+        <div class="sub">≈ $3050 · система для власного використання</div>
+        <ul class="incl">
+          <li>Обидва агенти (Розвідник + SDR) + інфраструктура</li>
+          <li>До 3 мов листування</li>
+          <li>Налаштування пошти: піддомен, SPF/DKIM/DMARC, прогрів</li>
+          <li>Перша кампанія «ретро-камери» під ключ</li>
+          <li>Режим підтвердження листів на старті → автопілот</li>
+          <li>1 місяць супроводу після запуску</li>
+          <li>Щотижневий звіт + навчання команди</li>
+          <li>Ваш екземпляр — на акаунтах фабрики</li>
+        </ul>
+        <div class="pay">
+          <div><div class="p">€1400</div><div class="t">Старт · підписання + доступи</div></div>
+          <div><div class="p">€1400</div><div class="t">Коли листи пішли й ведеться листування</div></div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column">
+        <span class="tag tag-teal">Додатково · за потреби</span>
+        <table class="addon" style="margin-top:14px;color:var(--text-dark)">
+          <tbody>
+            <tr><td style="color:var(--text-dark)">Нова кампанія під інший продукт/сегмент</td><td style="color:var(--amber-soft)">$400</td></tr>
+            <tr><td style="color:var(--text-dark)">Додаткова мова понад 3</td><td style="color:var(--amber-soft)">$150 / мова</td></tr>
+            <tr><td style="color:var(--text-dark)">Новий ринок як окремий сегмент</td><td style="color:var(--amber-soft)">$400</td></tr>
+            <tr><td style="color:var(--text-dark)">Супровід після включеного місяця</td><td style="color:var(--amber-soft)">$150 / міс</td></tr>
+            <tr><td style="border:none;color:var(--text-dark)">Інтеграція з CRM замість Sheets</td><td style="border:none;color:var(--amber-soft)">від $500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 timeline -->
+<section class="slide slide--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">08 — Терміни</p>
+      <h2>4–5 тижнів до перших листів</h2>
+      <p class="kicker">Прогрів домену йде паралельно з розробкою — тому термін не «розтягнутий»</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-inner">
+        <div class="tl-col"><div class="tl-week">Тиждень 1</div><div class="tl-bar"></div><h3>Старт</h3><p>Бриф → доступи → піддомен + скриньки → старт прогріву → база знань</p></div>
+        <div class="tl-col"><div class="tl-week">Тиждень 2</div><div class="tl-bar"></div><h3>Агент 1</h3><p>Парсинг → email → верифікація → перша база 500–1500 магазинів</p></div>
+        <div class="tl-col"><div class="tl-week">Тиждень 3</div><div class="tl-bar"></div><h3>Агент 2</h3><p>Шаблони по мовах → база знань → критерії hot → конструктор</p></div>
+        <div class="tl-col"><div class="tl-week">Тиждень 4</div><div class="tl-bar"></div><h3>Запуск</h3><p>Тестове листування → малі обсяги 10–20/день у режимі підтвердження</p></div>
+        <div class="tl-col"><div class="tl-week">Тиждень 5+</div><div class="tl-bar"></div><h3>Розгін</h3><p>30–50/день → реальні діалоги → калібрування → щотижневий звіт</p></div>
+      </div>
+    </div>
+    <p class="tl-note">◆ 2–3 тижні прогріву домену — це фізика email, не прискорюється. Тому старт прогріву — у день&nbsp;1.</p>
+  </div>
+</section>
+
+<!-- 09 realities + risks -->
+<section id="p-risk" class="slide slide--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">09 — Чесні реалії та ризики</p>
+      <h2>Що може піти не так — і як ми це знімаємо</h2>
+    </div>
+    <div class="risk-grid">
+      <div class="risk"><div class="top"><h3>Домен у спам</h3><span class="sev mid">середня</span></div><p>Окремий піддомен, SPF/DKIM/DMARC, прогрів, ліміти зі зростанням, щоденний моніторинг, стоп-правило.</p></div>
+      <div class="risk"><div class="top"><h3>Google блокує парсер</h3><span class="sev mid">періодично</span></div><p>Ротація проксі + консервативний темп; OSM як друге джерело; за бажанням офіційний Places API.</p></div>
+      <div class="risk"><div class="top"><h3>Не у всіх є email</h3><span class="sev mid">частково</span></div><p>Impressum в ЄС дає покриття 60–80%; решта — вручну або через контактні форми.</p></div>
+      <div class="risk"><div class="top"><h3>Низький reply rate</h3><span class="sev low">закладено</span></div><p>Персоналізація під магазин, A/B теми, нішевий «теплий» продукт, чесні цифри в планах.</p></div>
+      <div class="risk"><div class="top"><h3>GDPR-скарга</h3><span class="sev low">низька</span></div><p>Лише публічні бізнес-адреси (legitimate interest), opt-out у кожному листі, дані в ЄС.</p></div>
+      <div class="risk"><div class="top"><h3>Проксі для парсингу</h3><span class="sev mid">невелика витрата</span></div><p>Резидентні проксі ~$30–50/міс АБО Places API АБО повільний безкоштовний режим — оберемо разом.</p></div>
+    </div>
+    <p class="callout" style="margin-top:28px">Чого НЕ обіцяємо: конкретну кількість продажів — їх закриває фабрика. Обіцяємо працюючу машину: база → листи, що доходять → ведене листування → передані гарячі ліди + прозорі щотижневі цифри.</p>
+  </div>
+</section>
+
+<!-- 10 what client provides -->
+<section class="slide slide--paper2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">10 — Від клієнта</p>
+      <h2>Усього 4 речі · ~30 хвилин вашого часу</h2>
+    </div>
+    <div class="grid2">
+      <div class="need"><div class="num">1</div><div><h3>VPS-акаунт</h3><p>Hetzner ~€8/міс — «дім» системи. Реєстрація 10 хв, можна разом.</p></div></div>
+      <div class="need"><div class="num">2</div><div><h3>Домен фабрики</h3><p>з нього шлються листи. Доступ до DNS або 3 записи від вашого IT.</p></div></div>
+      <div class="need"><div class="num">3</div><div><h3>LLM-ключ</h3><p>Anthropic / OpenAI, оплата за факт. 15 хв + поповнити $10–20.</p></div></div>
+      <div class="need"><div class="num">4</div><div><h3>Пошта Zoho Mail</h3><p>скриньки для розсилки. Створюємо разом за 15 хв.</p></div></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card" style="border-color:var(--teal)">
+        <span class="tag tag-teal">Чого НЕ треба</span>
+        <p class="mute-l" style="font-size:.92rem;margin-top:10px">Програмувати · тримати ввімкненим свій компʼютер · купувати залізо · самому налаштовувати чи оновлювати. Ми ставимо й супроводжуємо.</p>
+      </div>
+      <div class="card" style="border-color:var(--rust)">
+        <span class="tag tag-amber" style="color:#a6641a;border-color:rgba(193,80,46,.4);background:rgba(193,80,46,.1)">Постійний обовʼязок</span>
+        <p class="mute-l" style="font-size:.92rem;margin-top:10px"><b>Відповідати hot-лідам ≤24 год.</b> Це критично — інакше машина працює намарно. Агент «тримає» ліда фолоу-апом, але живу відповідь не замінить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 partnership -->
+<section class="slide slide--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">11 — Розширення</p>
+      <h2>Спершу для себе → потім перепродаж</h2>
+      <p class="lead mute-d">Ви плануєте впровадити систему для власних продажів, а згодом перепродавати її іншим виробникам і оптовикам вашої галузі. Це вітається і структурується окремим треком.</p>
+    </div>
+    <div class="grid2">
+      <div class="phase">
+        <div class="ph">Фаза 1 · ця угода</div>
+        <h3>Будуємо для фабрики</h3>
+        <p>Система працює на власні продажі. Ваш робочий кейс стає найкращим доказом для майбутніх продажів іншим.</p>
+      </div>
+      <div class="phase p2">
+        <div class="ph">Фаза 2 · партнерство</div>
+        <h3>Тиражування іншим</h3>
+        <p>Продуктизація (brand-neutral, майстер кампаній, onboarding). Фабрика = продажі й стосунки, ми = технологія + розгортання + бекенд. Модель: внесок за продуктизацію + revenue-share.</p>
+      </div>
+    </div>
+    <p class="callout" style="margin-top:26px">€2800 — право користуватися системою для себе. Права на перепродаж — окрема цінність і окрема угода, яку узгоджуємо на дзвінку.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--amber)">Наступний крок</p>
+    <h2 style="margin-top:14px">Дзвінок на 30 хвилин — і стартуємо</h2>
+    <p class="lead mute-d">Проходимо бриф, збираємо доступи, і в той самий тиждень запускається прогрів домену. Через 4–5 тижнів у команди перші відповіді від магазинів.</p>
+    <div class="cta-steps">
+      <div><b>1</b> · Дзвінок + бриф</div>
+      <div><b>2</b> · Доступи + €1400</div>
+      <div><b>3</b> · Прогрів + розробка</div>
+      <div><b>4</b> · Перші листи → ліди</div>
+    </div>
+  </div>
+</section>
+<div class="filmstrip"></div>
+</head><body></body></html>
